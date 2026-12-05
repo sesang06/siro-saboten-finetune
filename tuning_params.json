@@ -1,0 +1,31 @@
+{
+  "tuning": {
+    "service": "Vertex AI supervised fine-tuning (Gemini)",
+    "region": "us (multi-region)",
+    "base_models": ["gemini-3.5-flash", "gemini-3.8-flash"],
+    "epochs": 3,
+    "learning_rate_multiplier": 1,
+    "adapter_size": 4,
+    "validation_split": "every 20th example (1/20)",
+    "one_model_per_character": true,
+    "data_format": "Gemini SFT JSONL: {systemInstruction, contents[user/model ...]}"
+  },
+  "inference": {
+    "system_instruction": "the same prompt as in each training example (data/<character>.train.jsonl systemInstruction)",
+    "temperature": 1,
+    "top_p": 0.95,
+    "max_output_tokens": 65535,
+    "response_mime_type": "text/plain",
+    "thinking": {
+      "gemini-3.5-flash tuned": {"thinking_level": "minimal"},
+      "gemini-3.8-flash tuned": {"thinking_level": "low", "note": "rejects minimal"}
+    },
+    "tools": "none (no search tool, same as training)",
+    "safety_settings": {
+      "HARM_CATEGORY_HATE_SPEECH": "OFF",
+      "HARM_CATEGORY_DANGEROUS_CONTENT": "OFF",
+      "HARM_CATEGORY_SEXUALLY_EXPLICIT": "OFF",
+      "HARM_CATEGORY_HARASSMENT": "OFF"
+    }
+  }
+}
